@@ -382,12 +382,17 @@ export default function MockupWizard() {
     [logoUrl],
   );
 
-  // After a step change: bring the form into view and focus the first answer (not on first load).
+  // After a step change: keep the page heading fully below the fixed nav, then focus the first answer.
+  // Not on first load. #mockup-intro's scroll-margin clears the nav so the title isn't left under it.
   useEffect(() => {
     if (!moved.current) return;
     requestAnimationFrame(() => {
-      const top = formRef.current?.getBoundingClientRect().top ?? 0;
-      if (top < 0) formRef.current?.scrollIntoView({ block: "start" });
+      const intro = document.getElementById("mockup-intro");
+      const navClearance = 4.6 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const introTop = intro?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+      const formTop = formRef.current?.getBoundingClientRect().top ?? 0;
+      if (intro && introTop < navClearance) intro.scrollIntoView({ block: "start" });
+      else if (formTop < 0) formRef.current?.scrollIntoView({ block: "start" });
       const root = screenRef.current;
       const el =
         root?.querySelector<HTMLElement>("input:checked") ??
@@ -488,31 +493,37 @@ export default function MockupWizard() {
 
   /* ---------- progress header ---------- */
   const bar = (
-    <div className="sticky top-[4.6rem] z-30 -mx-4 bg-[#f8f8f5] px-4 pb-3 pt-3 before:absolute before:inset-x-0 before:bottom-full before:h-[4.6rem] before:bg-[#f8f8f5] before:content-[''] sm:mx-0 sm:px-0">
-      <div className="flex items-center justify-between gap-3 text-sm">
-        {!done && step > 0 ? (
-          <button type="button" onClick={() => goTo(step - 1)} className="-ml-1 rounded-full px-1 py-0.5 font-semibold text-ink/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-teal-ink">
-            ← Back
-          </button>
-        ) : (
-          <span />
-        )}
-        <span className="font-semibold tabular-nums text-ink/70">{pct}% done</span>
+    <>
+      {/* Fills the gap beside and under the floating nav while content scrolls.
+          Pinned to the viewport (not drawn upward from this header) so it can't cover the page title,
+          which sits below the nav clearance. Same color as the page, so it's invisible until something scrolls under it. */}
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-40 h-[calc(4.6rem+2px)] bg-[#f8f8f5]" />
+      <div className="sticky top-[4.6rem] z-30 -mx-4 bg-[#f8f8f5] px-4 pb-3 pt-3 sm:mx-0 sm:px-0">
+        <div className="flex items-center justify-between gap-3 text-sm">
+          {!done && step > 0 ? (
+            <button type="button" onClick={() => goTo(step - 1)} className="-ml-1 rounded-full px-1 py-0.5 font-semibold text-ink/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-teal-ink">
+              ← Back
+            </button>
+          ) : (
+            <span />
+          )}
+          <span className="font-semibold tabular-nums text-ink/70">{pct}% done</span>
+        </div>
+        <div
+          className="mt-2 h-2 overflow-hidden rounded-full bg-ink/[0.08]"
+          role="progressbar"
+          aria-label="Progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={pct}
+        >
+          <div className="h-full rounded-full bg-teal transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${pct}%` }} />
+        </div>
+        <p className="mt-2 text-[15px] font-medium text-teal-ink" aria-live="polite">
+          {cheer(step, pct, done)}
+        </p>
       </div>
-      <div
-        className="mt-2 h-2 overflow-hidden rounded-full bg-ink/[0.08]"
-        role="progressbar"
-        aria-label="Progress"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={pct}
-      >
-        <div className="h-full rounded-full bg-teal transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${pct}%` }} />
-      </div>
-      <p className="mt-2 text-[15px] font-medium text-teal-ink" aria-live="polite">
-        {cheer(step, pct, done)}
-      </p>
-    </div>
+    </>
   );
 
   /* ---------- success ---------- */

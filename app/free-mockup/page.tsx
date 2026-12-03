@@ -16,11 +16,11 @@ export default function FreeMockupPage() {
       <Nav />
       {/* Plain off-white surface: no whiteboard/lab background behind the form. */}
       <main className="min-h-screen bg-[#f8f8f5] px-4 pb-32 pt-24 sm:px-5 sm:pb-24 sm:pt-28">
-        <div className="mx-auto max-w-[560px] text-center">
+        <div id="mockup-intro" className="mx-auto max-w-[560px] scroll-mt-28 text-center">
           <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Get a free homepage mockup</h1>
           <p className="mt-2 text-[17px] text-ink/70">About 2 minutes. Free, no obligation. Your answers save as you go.</p>
         </div>
-        <div className="mt-4">
+        <div className="mt-8">
           <MockupWizard />
         </div>
       </main>
