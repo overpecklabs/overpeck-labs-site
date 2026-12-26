@@ -21,13 +21,11 @@ Search engines match specific local queries to pages that demonstrate unmistakab
 
 **Dedicated page architecture beats catch-all lists.** Every major high-value trade service deserves its own clean URL, focused headings, real service towns, and plain-English explanation. A dedicated page such as /generator-installation-bergen-county aligns search engine relevance and homeowner clarity in one step.
 
-| Design dimension | Generic catch-all services page | Dedicated generator and power-loss page |
-| --- | --- | --- |
-| URL and topical focus | /services lists a dozen unrelated jobs with "Generators" reduced to a single bullet point. | /generator-installation-bergen-county focuses squarely on standby hookups, portable inlets, transfer switches, and panel capacity. |
-| Mobile first screen | General company overview pushes phone contact and estimate links below the initial screen. | High contrast Tap-to-Call button and 4-field Request an Estimate path appear immediately at the top of a phone screen. |
-| Local search signals | Uses broad phrases like "Serving North Jersey" with few concrete town names or backup-power terms. | Names real Bergen County towns served (such as Ridgewood, Paramus, Wyckoff, Teaneck, and Hackensack) in plain prose. |
-| Storm-day utility | Provides no outage triage, causing mismatched calls about neighborhood utility blackouts. | Separates utility outages (PSE&G, Orange & Rockland) from home electrical issues, backed by Debbie when crews are in the field. |
-| Visual credibility | Relies on generic stock photography that looks indistinguishable from out-of-area directories. | Displays real local install photos of labeled panels, transfer switches, and neat conduit runs with town-specific captions. |
+- **URL and topical focus:** /services lists a dozen unrelated jobs with "Generators" reduced to a single bullet point vs. /generator-installation-bergen-county focuses squarely on standby hookups, portable inlets, transfer switches, and panel capacity.
+- **Mobile first screen:** General company overview pushes phone contact and estimate links below the initial screen vs. High contrast Tap-to-Call button and 4-field Request an Estimate path appear immediately at the top of a phone screen.
+- **Local search signals:** Uses broad phrases like "Serving North Jersey" with few concrete town names or backup-power terms vs. Names real Bergen County towns served (such as Ridgewood, Paramus, Wyckoff, Teaneck, and Hackensack) in plain prose.
+- **Storm-day utility:** Provides no outage triage, causing mismatched calls about neighborhood utility blackouts vs. Separates utility outages (PSE&G, Orange & Rockland) from home electrical issues, backed by Debbie when crews are in the field.
+- **Visual credibility:** Relies on generic stock photography that looks indistinguishable from out-of-area directories vs. Displays real local install photos of labeled panels, transfer switches, and neat conduit runs with town-specific captions.
 
 ## The two-wave winter storm search model
 
